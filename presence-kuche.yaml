@@ -1,7 +1,7 @@
 # Local wrapper around the Sensy-One release configuration.
 # Move this ref to a newer release tag only after reviewing its YAML changes.
 substitutions:
-  sensy_one_version: v1.2.21
+  sensy_one_version: v1.2.22
 
 packages:
   sensy_one:
@@ -34,10 +34,3 @@ external_components:
       path: assets/source/components
     components: [s1_pro]
     refresh: never
-
-# The upstream release uses the now-obsolete rgb_order option,
-# so remove it while extending the same light entity.
-light:
-  - id: !extend ws2812_LED
-    rgb_order: !remove
-    channel_colors: GRB
