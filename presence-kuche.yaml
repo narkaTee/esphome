@@ -1,7 +1,7 @@
 # Local wrapper around the Sensy-One release configuration.
 # Move this ref to a newer release tag only after reviewing its YAML changes.
 substitutions:
-  sensy_one_version: v1.2.22
+  sensy_one_version: v1.2.23
 
 packages:
   sensy_one:
