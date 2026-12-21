@@ -5,3 +5,17 @@ requires-python = ">=3.12"
 dependencies = [
     "esphome",
 ]
+
+[tool.uv]
+# Work around conflicting Intel macOS requirements until fixed upstream:
+# https://github.com/esphome/aioesphomeapi/issues/2022
+override-dependencies = [
+    { package = { name = "esphome" }, dependencies = [
+        "cryptography>=50.0.2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+        "cryptography>=48.0.1,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    ] },
+    { package = { name = "aioesphomeapi" }, dependencies = [
+        "cryptography>=50.0.2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+        "cryptography>=48.0.1,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    ] },
+]
